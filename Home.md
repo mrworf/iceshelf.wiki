@@ -30,7 +30,7 @@ Next up, we need to install the python wrapper for OpenGPG. Unfortunately, there
     sudo pip install python-gnupg
     sudo pip install awscli
 
-### Installing iceshelf
+### Setting up the user
 
 Start with adding a new user who will run the backup. I chose `iceshelf` but as you can see, it leads to some fun path names, but other than that, has no impact. However, feel free to change it to something else, just make sure to follow through with all relevant changes.
 
@@ -41,6 +41,8 @@ This sets up a new user without password so no-one can login as that user. Now, 
     sudo sudo -Hu iceshelf bash
 
 While it might look like a copy-n-paste error, this changes you to root, who then executes bash as iceshelf while also making sure the `HOME` variable points to `/home/iceshelf`. The benefit is that we now appear as the user `iceshelf` and that our home directory is changed to `/home/iceshelf`.
+
+### Configuring AWS
 
 As iceshelf, we'll now configure AWS (if you don't intend to use glacier, you can skip this configuration step)
 
@@ -55,7 +57,9 @@ You also need to [choose a region](http://docs.aws.amazon.com/general/latest/gr/
     Default region name [None]: eu-west-1
     Default output format [None]: json
 
-Next, time to download iceshelf to the home holder
+### Installing iceshelf
+
+Time to download iceshelf to the home holder
 
     cd
     git clone https://github.com/mrworf/iceshelf.git
