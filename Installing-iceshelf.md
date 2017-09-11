@@ -181,8 +181,8 @@ And you'll be back as mr iceshelf.
 Now, let's copy the configuration and open it up so we can edit it
 
     cd
-    cp iceshelf/iceshelf.sample.conf iceshelf.conf
-    nano -w iceshelf.conf
+    cp iceshelf/iceshelf.sample.conf backup.conf
+    nano -w backup.conf
 
 #### What to backup?
 
@@ -267,7 +267,7 @@ Now that you have a config file for iceshelf, it's time to try it out. Make sure
 
 The easiest way to try it, is to run in `--changes` mode, which will do all but create a backup
 
-    /home/iceshelf/iceshelf/iceshelf --changes /home/iceshelf/iceshelf.conf
+    /home/iceshelf/iceshelf/iceshelf --changes /home/iceshelf/backup.conf
 
 Depending on your configuration, this may take a while, but in the end, this is what you should see
 
@@ -324,7 +324,7 @@ Depending on your configuration, this may take a while, but in the end, this is 
     "/home/iceshelf/iceshelf/.git/refs/heads/master" is new
     "/home/iceshelf/iceshelf/.git/index" is new
     "/home/iceshelf/iceshelf/.git/objects/pack/pack-f30d8d9756cc8bb8c962fe6cf8ccaf6889c02edf.idx" is new
-    "/home/iceshelf/iceshelf.conf" is new
+    "/home/iceshelf/backup.conf" is new
     "/home/iceshelf/.lesshst" is new
     "/home/iceshelf/iceshelf/.git/logs/refs/remotes/origin/HEAD" is new
     "/home/iceshelf/iceshelf/.git/hooks/post-update.sample" is new
@@ -371,7 +371,7 @@ Another test run and
     "/home/iceshelf/iceshelf/other/analog-key.sh" is new
     "/home/iceshelf/iceshelf/modules/fileutils.pyc" is new
     "/home/iceshelf/iceshelf/modules/helper.pyc" is new
-    "/home/iceshelf/iceshelf.conf" is new
+    "/home/iceshelf/backup.conf" is new
     "/home/iceshelf/.lesshst" is new
     "/home/iceshelf/iceshelf/iceshelf.sample.conf" is new
     "/home/iceshelf/iceshelf/modules/__init__.py" is new
@@ -391,7 +391,7 @@ And we end up with
     "/home/iceshelf/iceshelf/testsuite/README.md" is new
     "/home/iceshelf/iceshelf/modules/fileutils.py" is new
     "/home/iceshelf/iceshelf/exclusions/README.md" is new
-    "/home/iceshelf/iceshelf.conf" is new
+    "/home/iceshelf/backup.conf" is new
     "/home/iceshelf/iceshelf/exclusions/dovecot.excl" is new
     "/home/iceshelf/iceshelf/other/analog-key.sh" is new
     "/home/iceshelf/iceshelf/iceshelf" is new
@@ -412,7 +412,7 @@ Alright, we're good to go.
 
 Now, we could just run the tool manually, like so
 
-    /home/iceshelf/iceshelf/iceshelf /home/iceshelf/iceshelf.conf
+    /home/iceshelf/iceshelf/iceshelf /home/iceshelf/backup.conf
 
 But that seems a bit inconvenient, there has to be a better way. There is!
 
@@ -426,7 +426,7 @@ Once you're ready, let's make the symlink
 
     sudo ln -s /home/iceshelf/iceshelf/other/iceshelf-cronjob /etc/cron.daily/
 
-That was it, the cronjob will now run every day using the `/home/iceshelf/iceshelf.conf` file and save any output to `/var/log/iceshelf.log` and also send you an email with the result (if you have configured email for your server).
+That was it, the cronjob will now run every day using the `/home/iceshelf/backup.conf` file and save any output to `/var/log/iceshelf.log` and also send you an email with the result (if you have configured email for your server).
 
 Congratulations, you now have a complete iceshelf setup which is set to run every day.
 
