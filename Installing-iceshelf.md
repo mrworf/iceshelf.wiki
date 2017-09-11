@@ -1,9 +1,3 @@
-Welcome to the iceshelf wiki!
-
-This page (currently) only provides a step-by-step guide on how to setup iceshelf
-
-***
-
 Before we begin, please note that this guide assumes you're running on Ubuntu and that you have root access.
 
 With that out of the way, let's get started.
